@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('pending_registrations', function (Blueprint $table) {
+            $table->boolean('is_graduated')->nullable()->after('designation_id');
+            $table->date('graduation_year')->nullable()->after('is_graduated');
+            $table->string('current_semester')->nullable()->after('graduation_year');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('pending_registrations', function (Blueprint $table) {
+            $table->dropColumn(['is_graduated', 'graduation_year', 'current_semester']);
+        });
+    }
+};
